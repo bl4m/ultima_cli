@@ -1,0 +1,29 @@
+[project]
+name = "ultima-cli"
+version = "0.1.0"
+description = "UltimaCLI: Autonomous ReAct AI Agent with RAG & Tool Calling"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=13.7.0",
+    "prompt-toolkit>=3.0.40",
+    "litellm>=1.30.0",
+    "chromadb>=0.4.22",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "google-generativeai>=0.4.0",
+    "google-cloud-aiplatform>=1.38.0",
+]
+
+[project.scripts]
+ultima = "ultima.main:app"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.uv]
+override-dependencies = [
+    "onnxruntime<=1.23.2",
+]
